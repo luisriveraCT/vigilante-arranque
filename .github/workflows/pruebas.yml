@@ -1,0 +1,26 @@
+name: Pruebas del vigilante
+
+# sostener.mjs's decisions with fixed instants and a fake GitHub API (no
+# network, no secret): the window, the plan, who yields, and the relay with
+# its two hard stops. THE LOG IS PUBLIC: the tests print only PASS/FAIL lines.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: test_sostener
+        run: node scripts/vigilante/test_sostener.mjs
